@@ -16,6 +16,7 @@ A **Filament v3/v4 admin panel plugin** for [Laravel Email Tracker](https://gith
 - [Statistics Service](#statistics-service)
 - [Configuration](#configuration)
 - [Widgets on Other Dashboards](#widgets-on-other-dashboards)
+- [Related Packages](#related-packages)
 - [Credits](#credits)
 - [License](#license)
 
@@ -207,6 +208,11 @@ public function panel(Panel $panel): Panel
         ]);
 }
 ```
+
+## Related Packages
+
+- [laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) - Main email tracking package (required)
+- [laravel-email-tracker-nova](https://github.com/r0bdiabl0/laravel-email-tracker-nova) - Laravel Nova admin panel plugin
 
 ## Credits
 
