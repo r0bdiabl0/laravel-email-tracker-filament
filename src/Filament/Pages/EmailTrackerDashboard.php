@@ -17,7 +17,10 @@ class EmailTrackerDashboard extends BaseDashboard
 
     protected static ?int $navigationSort = 0;
 
-    protected static string $routePath = 'email-tracker';
+    public static function getSlug(): string
+    {
+        return config('email-tracker-filament.dashboard.path', 'email-tracker');
+    }
 
     public static function getNavigationLabel(): string
     {
