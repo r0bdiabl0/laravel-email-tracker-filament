@@ -3,6 +3,17 @@
     "description": "Filament v3/v4 admin panel for Laravel Email Tracker - dashboards, resources, and statistics",
     "keywords": ["Laravel", "Filament", "Email", "Tracking", "Dashboard", "Admin", "Analytics"],
     "license": "MIT",
+    "homepage": "https://github.com/r0bdiabl0/laravel-email-tracker-filament",
+    "authors": [
+        {
+            "name": "Robert Pettique",
+            "homepage": "https://github.com/r0bdiabl0"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/r0bdiabl0/laravel-email-tracker-filament/issues",
+        "source": "https://github.com/r0bdiabl0/laravel-email-tracker-filament"
+    },
     "require": {
         "php": "^8.2",
         "r0bdiabl0/laravel-email-tracker": "^1.0",

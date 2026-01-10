@@ -5,6 +5,20 @@
 
 A **Filament v3/v4 admin panel plugin** for [Laravel Email Tracker](https://github.com/r0bdiabl0/laravel-email-tracker). Provides dashboard widgets, statistics, and resource pages for managing your email tracking data.
 
+## Table of Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Setup](#setup)
+- [Dashboard](#dashboard)
+- [Resources](#resources)
+- [Statistics Service](#statistics-service)
+- [Configuration](#configuration)
+- [Widgets on Other Dashboards](#widgets-on-other-dashboards)
+- [Credits](#credits)
+- [License](#license)
+
 ## Features
 
 - **Dashboard Widgets** - Overview stats, delivery charts, health scores
