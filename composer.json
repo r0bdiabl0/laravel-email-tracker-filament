@@ -1,0 +1,42 @@
+{
+    "name": "r0bdiabl0/laravel-email-tracker-filament",
+    "description": "Filament v3/v4 admin panel for Laravel Email Tracker - dashboards, resources, and statistics",
+    "keywords": ["Laravel", "Filament", "Email", "Tracking", "Dashboard", "Admin", "Analytics"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "r0bdiabl0/laravel-email-tracker": "^1.0",
+        "filament/filament": "^3.0|^4.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^11.0",
+        "laravel/pint": "^1.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "R0bdiabl0\\EmailTrackerFilament\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "R0bdiabl0\\EmailTrackerFilament\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "R0bdiabl0\\EmailTrackerFilament\\EmailTrackerFilamentServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit",
+        "format": "pint"
+    }
+}
