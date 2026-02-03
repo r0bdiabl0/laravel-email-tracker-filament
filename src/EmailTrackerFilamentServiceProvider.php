@@ -4,26 +4,23 @@ declare(strict_types=1);
 
 namespace R0bdiabl0\EmailTrackerFilament;
 
-use Filament\Support\Assets\Css;
-use Filament\Support\Facades\FilamentAsset;
-use Illuminate\Support\ServiceProvider;
 use R0bdiabl0\EmailTrackerFilament\Services\Stats;
+use Spatie\LaravelPackageTools\Package;
+use Spatie\LaravelPackageTools\PackageServiceProvider;
 
-class EmailTrackerFilamentServiceProvider extends ServiceProvider
+class EmailTrackerFilamentServiceProvider extends PackageServiceProvider
 {
-    public function register(): void
-    {
-        $this->mergeConfigFrom(__DIR__ . '/../config/email-tracker-filament.php', 'email-tracker-filament');
+    public static string $name = 'email-tracker-filament';
 
-        $this->app->singleton(Stats::class, fn () => new Stats());
+    public function configurePackage(Package $package): void
+    {
+        $package
+            ->name(static::$name)
+            ->hasConfigFile();
     }
 
-    public function boot(): void
+    public function packageRegistered(): void
     {
-        if ($this->app->runningInConsole()) {
-            $this->publishes([
-                __DIR__ . '/../config/email-tracker-filament.php' => config_path('email-tracker-filament.php'),
-            ], 'email-tracker-filament-config');
-        }
+        $this->app->singleton(Stats::class, fn () => new Stats());
     }
 }

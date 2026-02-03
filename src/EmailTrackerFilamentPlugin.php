@@ -24,7 +24,7 @@ class EmailTrackerFilamentPlugin implements Plugin
 
     public static function make(): static
     {
-        return new static();
+        return app(static::class);
     }
 
     public static function get(): static
@@ -61,9 +61,24 @@ class EmailTrackerFilamentPlugin implements Plugin
         return $this;
     }
 
+    public function hasResources(): bool
+    {
+        return $this->hasResources;
+    }
+
+    public function hasWidgets(): bool
+    {
+        return $this->hasWidgets;
+    }
+
+    public function hasDashboard(): bool
+    {
+        return $this->hasDashboard;
+    }
+
     public function register(Panel $panel): void
     {
-        if ($this->hasResources) {
+        if ($this->hasResources()) {
             $panel->resources([
                 SentEmailResource::class,
                 EmailBounceResource::class,
@@ -71,7 +86,7 @@ class EmailTrackerFilamentPlugin implements Plugin
             ]);
         }
 
-        if ($this->hasWidgets) {
+        if ($this->hasWidgets()) {
             $panel->widgets([
                 EmailStatsOverview::class,
                 EmailDeliveryChart::class,
@@ -79,7 +94,7 @@ class EmailTrackerFilamentPlugin implements Plugin
             ]);
         }
 
-        if ($this->hasDashboard) {
+        if ($this->hasDashboard()) {
             $panel->pages([
                 EmailTrackerDashboard::class,
             ]);

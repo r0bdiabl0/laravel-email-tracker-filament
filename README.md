@@ -3,7 +3,7 @@
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/r0bdiabl0/laravel-email-tracker-filament.svg?style=flat-square)](https://packagist.org/packages/r0bdiabl0/laravel-email-tracker-filament)
 [![License](https://img.shields.io/packagist/l/r0bdiabl0/laravel-email-tracker-filament.svg?style=flat-square)](https://packagist.org/packages/r0bdiabl0/laravel-email-tracker-filament)
 
-A **Filament v3/v4 admin panel plugin** for [Laravel Email Tracker](https://github.com/r0bdiabl0/laravel-email-tracker). Provides dashboard widgets, statistics, and resource pages for managing your email tracking data.
+A **Filament admin panel plugin** for [Laravel Email Tracker](https://github.com/r0bdiabl0/laravel-email-tracker). Provides dashboard widgets, statistics, and resource pages for managing your email tracking data.
 
 ## Table of Contents
 
@@ -28,13 +28,13 @@ A **Filament v3/v4 admin panel plugin** for [Laravel Email Tracker](https://gith
 - **Bounces Resource** - View and manage bounce records with severity badges
 - **Complaints Resource** - Track spam complaints
 - **Statistics Service** - Aggregated stats for custom integrations
-- **Filament v3 & v4 Compatible** - Works with latest Filament versions
+- **Filament v3, v4 & v5 Compatible** - Works with latest Filament versions
 
 ## Requirements
 
 - PHP 8.2+
 - Laravel 11.0+
-- Filament 3.0+ or 4.0+
+- Filament 3.0+, 4.0+, or 5.0+
 - [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) ^1.0
 
 ## Installation
