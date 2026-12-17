@@ -1,0 +1,4 @@
+# AI components inventory: every AI model, AI API, self-hosted model and dataset this repo uses.
+# Update this file in the same PR as any change to AI model usage.
+# Source: origin/main. The search found no AI model calls as of 2026-12-17.
+components: []

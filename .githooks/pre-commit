@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Runs the local vulnerability scan when a lockfile is part of the commit.
+set -euo pipefail
+
+lockfiles='(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|composer\.lock|bun\.lock)$'
+if git diff --cached --name-only --diff-filter=ACMR | grep -Eq "$lockfiles"; then
+  echo "Lockfile changed: running scripts/vuln-scan.sh"
+  exec "$(git rev-parse --show-toplevel)/scripts/vuln-scan.sh"
+fi
