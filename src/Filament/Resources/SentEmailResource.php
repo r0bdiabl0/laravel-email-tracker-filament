@@ -75,13 +75,17 @@ class SentEmailResource extends Resource
 
                 Section::make('Tracking Status')
                     ->schema([
+                        // These attributes are $hidden on the core model, so read them from the record directly.
                         Forms\Components\Toggle::make('bounce_tracking')
+                            ->formatStateUsing(fn ($state, $record) => (bool) $record?->getAttribute('bounce_tracking'))
                             ->disabled(),
 
                         Forms\Components\Toggle::make('complaint_tracking')
+                            ->formatStateUsing(fn ($state, $record) => (bool) $record?->getAttribute('complaint_tracking'))
                             ->disabled(),
 
                         Forms\Components\Toggle::make('delivery_tracking')
+                            ->formatStateUsing(fn ($state, $record) => (bool) $record?->getAttribute('delivery_tracking'))
                             ->disabled(),
                     ])
                     ->columns(3)

@@ -34,11 +34,13 @@ A **Filament admin panel plugin** for [Laravel Email Tracker](https://github.com
 ## Requirements
 
 - PHP 8.2 or later (PHP 8.3 or later with Laravel 13)
-- Laravel 11 (`^11.28`), 12 (`^12.0`), or 13 (`^13.0`)
+- Laravel 12 or 13
 - Filament 4 or 5
 - [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) ^1.7
 
 Version 2 removes Filament 3 support. If your application must remain on Filament 3, continue using the 1.x release line. See the [upgrade guide](UPGRADE.md) for steps to move from 1.x.
+
+Composer 2.9 blocks Filament installs until Filament allows openspout 5.16.1 or newer. The block is advisory PKSA-fzw3-cjhk-3239, a memory exhaustion bug in the ODS and XLSX readers. This plugin does not read spreadsheets. If your application doesn't import ODS or XLSX files from untrusted users, it can ignore that advisory in its own `composer.json` under `config.audit.ignore` until Filament accepts a fixed openspout release. The exception covers the whole application, so don't add it if you accept spreadsheet uploads.
 
 ## Installation
 

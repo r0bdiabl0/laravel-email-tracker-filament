@@ -47,6 +47,25 @@ class RenderingTest extends TestCase
             ->assertSee($attributes['email']);
     }
 
+    public function test_view_page_shows_hidden_tracking_flags_as_on(): void
+    {
+        $record = SentEmail::forceCreate([
+            'email' => 'tracked@example.com',
+            'message_id' => 'tracked-message',
+            'sent_at' => '2026-01-01 12:00:00',
+            'bounce_tracking' => true,
+            'complaint_tracking' => true,
+            'delivery_tracking' => true,
+        ]);
+
+        Livewire::test(ViewSentEmail::class, ['record' => $record->getRouteKey()])
+            ->assertSchemaStateSet([
+                'bounce_tracking' => true,
+                'complaint_tracking' => true,
+                'delivery_tracking' => true,
+            ]);
+    }
+
     public static function resources(): array
     {
         return [

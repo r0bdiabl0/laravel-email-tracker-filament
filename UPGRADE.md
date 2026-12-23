@@ -1,6 +1,20 @@
 # Upgrading from 1.x to 2.x
 
-Version 2 requires Filament 4 or 5 and Laravel 11 (`^11.28`), 12 (`^12.0`), or 13 (`^13.0`). Use PHP 8.2 or later, or PHP 8.3 or later with Laravel 13. If your application must stay on Filament 3, continue using the 1.x release line.
+Version 2 requires Filament 4 or 5 and Laravel 12 or 13 (both tested in CI; Laravel 11 is end of life and Composer blocks it because of its security advisories). Use PHP 8.2 or later, or PHP 8.3 or later with Laravel 13. If your application must stay on Filament 3, continue using the 1.x release line.
+
+Before you upgrade: Composer 2.9 blocks every Filament 4 and 5 install until Filament accepts openspout 5.16.1 or newer (advisory PKSA-fzw3-cjhk-3239, a memory exhaustion bug in the ODS and XLSX readers). If you don't import spreadsheets, you can add the advisory to your application's own `composer.json` first:
+
+```json
+"config": {
+    "audit": {
+        "ignore": {
+            "PKSA-fzw3-cjhk-3239": "openspout ODS/XLSX reader DoS; no Filament-compatible fix yet"
+        }
+    }
+}
+```
+
+The exception in this plugin's `composer.json` applies only to the plugin's own development installs, not to your application.
 
 1. Follow the [Filament 4](https://filamentphp.com/docs/4.x/upgrade-guide) or [Filament 5](https://filamentphp.com/docs/5.x/upgrade-guide) upgrade guide for your application.
 2. Update Filament, the plugin, and the core tracker in the same Composer command. For Filament 5, run:
