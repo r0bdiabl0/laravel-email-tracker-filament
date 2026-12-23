@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace R0bdiabl0\EmailTrackerFilament\Filament\Widgets;
 
+use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
 use R0bdiabl0\EmailTrackerFilament\Services\Stats;
 
 class EmailDeliveryChart extends ChartWidget
 {
-    protected static ?string $heading = 'Email Activity';
+    protected ?string $heading = 'Email Activity';
 
     protected static ?int $sort = 2;
 
-    protected static ?string $pollingInterval = '60s';
+    protected ?string $pollingInterval = '60s';
 
     protected int|string|array $columnSpan = 'full';
 
@@ -45,7 +46,7 @@ class EmailDeliveryChart extends ChartWidget
                     'fill' => true,
                 ],
             ],
-            'labels' => $data->pluck('date')->map(fn ($date) => \Carbon\Carbon::parse($date)->format('M j'))->toArray(),
+            'labels' => $data->pluck('date')->map(fn ($date) => Carbon::parse($date)->format('M j'))->toArray(),
         ];
     }
 

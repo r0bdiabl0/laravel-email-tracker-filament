@@ -17,14 +17,14 @@
     },
     "require": {
         "php": "^8.2",
-        "r0bdiabl0/laravel-email-tracker": "^1.0",
-        "filament/filament": "^3.0|^4.0|^5.0",
+        "filament/filament": "^4.0|^5.0",
+        "r0bdiabl0/laravel-email-tracker": "^1.7",
         "spatie/laravel-package-tools": "^1.16"
     },
     "require-dev": {
-        "orchestra/testbench": "^9.0|^10.0",
-        "phpunit/phpunit": "^11.0",
-        "laravel/pint": "^1.13"
+        "laravel/pint": "^1.13",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.5.50|^12.5.8"
     },
     "autoload": {
         "psr-4": {
