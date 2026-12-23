@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.1
+
+### Changed
+
+- Composer downloads no longer include tests, CI and development config files.
+
 ## v2.0.0
 
 ### Breaking: requires Filament 4+
