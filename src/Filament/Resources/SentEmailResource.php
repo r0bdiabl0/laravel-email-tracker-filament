@@ -4,19 +4,24 @@ declare(strict_types=1);
 
 namespace R0bdiabl0\EmailTrackerFilament\Filament\Resources;
 
+use BackedEnum;
+use Filament\Actions\ViewAction;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
 use R0bdiabl0\EmailTracker\ModelResolver;
+use R0bdiabl0\EmailTrackerFilament\EmailTrackerFilamentPlugin;
 use R0bdiabl0\EmailTrackerFilament\Filament\Resources\SentEmailResource\Pages;
+use UnitEnum;
 
 class SentEmailResource extends Resource
 {
-    protected static ?string $navigationIcon = 'heroicon-o-envelope';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-envelope';
 
-    protected static ?string $navigationGroup = 'Email Tracker';
+    protected static string|UnitEnum|null $navigationGroup = 'Email Tracker';
 
     protected static ?int $navigationSort = 1;
 
@@ -42,11 +47,11 @@ class SentEmailResource extends Resource
         return 'Sent Emails';
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\Section::make('Email Details')
+        return $schema
+            ->components([
+                Section::make('Email Details')
                     ->schema([
                         Forms\Components\TextInput::make('email')
                             ->label('Recipient')
@@ -65,26 +70,32 @@ class SentEmailResource extends Resource
                         Forms\Components\DateTimePicker::make('delivered_at')
                             ->disabled(),
                     ])
-                    ->columns(2),
+                    ->columns(2)
+                    ->columnSpanFull(),
 
-                Forms\Components\Section::make('Tracking Status')
+                Section::make('Tracking Status')
                     ->schema([
+                        // These attributes are $hidden on the core model, so read them from the record directly.
                         Forms\Components\Toggle::make('bounce_tracking')
+                            ->formatStateUsing(fn ($state, $record) => (bool) $record?->getAttribute('bounce_tracking'))
                             ->disabled(),
 
                         Forms\Components\Toggle::make('complaint_tracking')
+                            ->formatStateUsing(fn ($state, $record) => (bool) $record?->getAttribute('complaint_tracking'))
                             ->disabled(),
 
                         Forms\Components\Toggle::make('delivery_tracking')
+                            ->formatStateUsing(fn ($state, $record) => (bool) $record?->getAttribute('delivery_tracking'))
                             ->disabled(),
                     ])
-                    ->columns(3),
+                    ->columns(3)
+                    ->columnSpanFull(),
             ]);
     }
 
     public static function table(Table $table): Table
     {
-        return $table
+        $table
             ->columns([
                 Tables\Columns\TextColumn::make('email')
                     ->label('Recipient')
@@ -164,12 +175,11 @@ class SentEmailResource extends Resource
                     ->label('Complained')
                     ->query(fn ($query) => $query->whereHas('emailComplaint')),
             ])
-            ->actions([
-                Tables\Actions\ViewAction::make(),
-            ])
-            ->bulkActions([
-                //
+            ->recordActions([
+                ViewAction::make(),
             ]);
+
+        return EmailTrackerFilamentPlugin::applyResourceTableConfiguration(static::class, $table);
     }
 
     public static function getRelations(): array

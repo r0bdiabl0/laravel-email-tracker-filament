@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace R0bdiabl0\EmailTrackerFilament;
 
+use Closure;
 use Filament\Contracts\Plugin;
+use Filament\Facades\Filament;
 use Filament\Panel;
+use Filament\Tables\Table;
 use R0bdiabl0\EmailTrackerFilament\Filament\Pages\EmailTrackerDashboard;
-use R0bdiabl0\EmailTrackerFilament\Filament\Resources\SentEmailResource;
 use R0bdiabl0\EmailTrackerFilament\Filament\Resources\EmailBounceResource;
 use R0bdiabl0\EmailTrackerFilament\Filament\Resources\EmailComplaintResource;
-use R0bdiabl0\EmailTrackerFilament\Filament\Widgets\EmailStatsOverview;
+use R0bdiabl0\EmailTrackerFilament\Filament\Resources\SentEmailResource;
 use R0bdiabl0\EmailTrackerFilament\Filament\Widgets\EmailDeliveryChart;
+use R0bdiabl0\EmailTrackerFilament\Filament\Widgets\EmailStatsOverview;
 use R0bdiabl0\EmailTrackerFilament\Filament\Widgets\RecentActivityWidget;
 
 class EmailTrackerFilamentPlugin implements Plugin
@@ -21,6 +24,9 @@ class EmailTrackerFilamentPlugin implements Plugin
     protected bool $hasWidgets = true;
 
     protected bool $hasDashboard = true;
+
+    /** @var array<class-string, Closure(Table): void> */
+    protected array $resourceTableCallbacks = [];
 
     public static function make(): static
     {
@@ -59,6 +65,29 @@ class EmailTrackerFilamentPlugin implements Plugin
         $this->hasDashboard = $condition;
 
         return $this;
+    }
+
+    /**
+     * @param  class-string  $resource
+     * @param  Closure(Table): void  $configure
+     */
+    public function configureResourceTable(string $resource, Closure $configure): static
+    {
+        $this->resourceTableCallbacks[$resource] = $configure;
+
+        return $this;
+    }
+
+    /** @internal */
+    public static function applyResourceTableConfiguration(string $resource, Table $table): Table
+    {
+        $plugin = Filament::getCurrentPanel()?->getPlugins()['email-tracker'] ?? null;
+
+        if ($plugin instanceof self && isset($plugin->resourceTableCallbacks[$resource])) {
+            ($plugin->resourceTableCallbacks[$resource])($table);
+        }
+
+        return $table;
     }
 
     public function hasResources(): bool

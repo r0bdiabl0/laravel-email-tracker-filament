@@ -13,6 +13,8 @@ A **Filament admin panel plugin** for [Laravel Email Tracker](https://github.com
 - [Setup](#setup)
 - [Dashboard](#dashboard)
 - [Resources](#resources)
+- [Customizing Resource Tables](#customizing-resource-tables)
+- [Custom Models](#custom-models)
 - [Statistics Service](#statistics-service)
 - [Configuration](#configuration)
 - [Widgets on Other Dashboards](#widgets-on-other-dashboards)
@@ -28,14 +30,17 @@ A **Filament admin panel plugin** for [Laravel Email Tracker](https://github.com
 - **Bounces Resource** - View and manage bounce records with severity badges
 - **Complaints Resource** - Track spam complaints
 - **Statistics Service** - Aggregated stats for custom integrations
-- **Filament v3, v4 & v5 Compatible** - Works with latest Filament versions
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 11.0+
-- Filament 3.0+, 4.0+, or 5.0+
-- [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) ^1.0
+- PHP 8.2 or later (PHP 8.3 or later with Laravel 13)
+- Laravel 12 or 13
+- Filament 4 or 5
+- [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) ^1.7
+
+Version 2 removes Filament 3 support. If your application must remain on Filament 3, continue using the 1.x release line. See the [upgrade guide](UPGRADE.md) for steps to move from 1.x.
+
+Composer 2.9 blocks Filament installs until Filament allows openspout 5.16.1 or newer. The block is advisory PKSA-fzw3-cjhk-3239, a memory exhaustion bug in the ODS and XLSX readers. This plugin does not read spreadsheets. If your application doesn't import ODS or XLSX files from untrusted users, it can ignore that advisory in its own `composer.json` under `config.audit.ignore` until Filament accepts a fixed openspout release. The exception covers the whole application, so don't add it if you accept spreadsheet uploads.
 
 ## Installation
 
@@ -49,7 +54,7 @@ php artisan email-tracker:install
 Then install the Filament plugin:
 
 ```bash
-composer require r0bdiabl0/laravel-email-tracker-filament
+composer require 'r0bdiabl0/laravel-email-tracker-filament:^2.0'
 ```
 
 Optionally publish the config:
@@ -116,6 +121,35 @@ View spam complaints with:
 - Provider filtering
 - Link to original sent email
 - Navigation badge showing recent complaint count
+
+## Customizing Resource Tables
+
+Configure a resource table from the panel plugin registration. The callback receives the resource's default table configuration.
+
+```php
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use R0bdiabl0\EmailTrackerFilament\EmailTrackerFilamentPlugin;
+use R0bdiabl0\EmailTrackerFilament\Filament\Resources\SentEmailResource;
+
+EmailTrackerFilamentPlugin::make()
+    ->configureResourceTable(SentEmailResource::class, function (Table $table): void {
+        $table->pushColumns([
+            IconColumn::make('delivery_tracking')->boolean(),
+        ])->pushFilters([
+            Filter::make('delivery_tracking')
+                ->query(fn (Builder $query): Builder => $query->where('delivery_tracking', true)),
+        ]);
+    });
+```
+
+Use `pushColumns()` and `pushFilters()` to extend the table, or `columns()` and `filters()` to replace the defaults. Configure each resource independently using its class.
+
+## Custom Models
+
+Resources use the model classes configured in `email-tracker.models` through the core package's model resolver. Set your custom model classes in `config/email-tracker.php` under `models.sent_email`, `models.email_bounce`, and `models.email_complaint`. The resource tables expect the fields and relationships used by the core models.
 
 ## Statistics Service
 
